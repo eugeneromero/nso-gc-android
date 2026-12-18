@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive (round) icon foreground: the outline from art/icon-outline.webp, black in light mode, white in dark -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_launcher_outline" android:tint="@color/ic_launcher_foreground" android:gravity="center" />

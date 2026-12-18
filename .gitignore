@@ -1,0 +1,16 @@
+# Build output
+.gradle/
+.kotlin/
+build/
+*.apk
+local.properties
+
+# Release signing key: back these up, never commit them
+*.jks
+*.keystore
+keystore.properties
+
+# Editors and OS
+.idea/
+*.iml
+.DS_Store
