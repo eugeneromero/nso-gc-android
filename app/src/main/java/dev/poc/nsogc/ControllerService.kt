@@ -196,7 +196,7 @@ class ControllerService : Service() {
         }
         val intent = Intent("com.ro.mapping.action.MAPPING_SERVICE").setPackage("com.odin.mapping")
         if (!bindService(intent, conn, Context.BIND_AUTO_CREATE)) {
-            runCatching { unbindService(conn) }
+            try { unbindService(conn) } catch (_: Exception) {}
             log("Thor mapping service not found")
         }
     }
@@ -319,7 +319,7 @@ class ControllerService : Service() {
     }
 
     private fun closeGamepad(slot: Int) {
-        gamepads[slot]?.let { runCatching { it.close() } }
+        gamepads[slot]?.let { try { it.close() } catch (_: Exception) {} }
         gamepads[slot] = null
         gamepadStates[slot] = "off"
     }
@@ -449,6 +449,7 @@ class ControllerService : Service() {
                 log("Subscribe ${name(d.characteristic)} status $status${authHint(status)}"); next()
             }
 
+            @Deprecated("Still the callback Android 12 calls")
             override fun onCharacteristicChanged(g: BluetoothGatt, c: BluetoothGattCharacteristic) {
                 val v = c.value.copyOf() // the stack reuses this buffer, copy before switching threads
                 ui { if (!closed) onReport(c, v) }

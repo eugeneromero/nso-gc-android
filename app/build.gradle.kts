@@ -1,8 +1,7 @@
 import java.util.Properties
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    id("com.android.application") // AGP 9 compiles Kotlin itself; the Kotlin version comes from the root build file
 }
 
 // Release signing: keystore.properties locally (never committed), environment variables on GitHub Actions.
@@ -31,12 +30,11 @@ android {
         release { signingConfig = signingConfigs["release"].takeIf { it.storeFile != null } } // else: unsigned APK
     }
     ndkVersion = "27.0.12077973"
-    sourceSets["main"].jniLibs.srcDir(layout.buildDirectory.dir("jniLibs"))
+    sourceSets["main"].jniLibs.directories.add(layout.buildDirectory.dir("jniLibs").get().asFile.path) // filled by buildUinput
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
 }
 
 dependencies {
@@ -45,15 +43,17 @@ dependencies {
 
 // libnsogc.so (the uinput bridge) is compiled straight with the NDK's clang: ndk-build (make) breaks on
 // the space in this project's path. arm64 only, which is what the Thor runs.
-val buildUinput by tasks.registering(Exec::class) {
+val buildUinput = tasks.register<Exec>("buildUinput") {
     val src = file("src/main/jni/uinput.c")
     val out = layout.buildDirectory.file("jniLibs/arm64-v8a/libnsogc.so").get().asFile
     // shortcut: macOS and Linux hosts only; Windows needs windows-x86_64 and clang.exe
     val host = if (System.getProperty("os.name").startsWith("Mac")) "darwin-x86_64" else "linux-x86_64"
-    val clang = android.ndkDirectory.resolve("toolchains/llvm/prebuilt/$host/bin/clang")
+    val clang = androidComponents.sdkComponents.ndkDirectory.map { it.file("toolchains/llvm/prebuilt/$host/bin/clang") }
     inputs.file(src)
     outputs.file(out)
-    doFirst { out.parentFile.mkdirs() }
-    commandLine(clang, "--target=aarch64-linux-android31", "-shared", "-fPIC", "-O2", "-s", "-Wall", "-Werror", "-o", out, src)
+    doFirst {
+        out.parentFile.mkdirs()
+        commandLine(clang.get().asFile, "--target=aarch64-linux-android31", "-shared", "-fPIC", "-O2", "-s", "-Wall", "-Werror", "-o", out, src)
+    }
 }
 tasks.named("preBuild") { dependsOn(buildUinput) }

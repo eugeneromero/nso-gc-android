@@ -171,6 +171,7 @@ class MainActivity : Activity(), ControllerService.Ui {
     }
 
     @Deprecated("Back closes the logs first")
+    @Suppress("DEPRECATION")
     override fun onBackPressed() { if (logPage.visibility == View.VISIBLE) showLogs(false) else super.onBackPressed() }
 
     // Opening the app (or coming back to it) starts the service, which scans unless it is connected.
