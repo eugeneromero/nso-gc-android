@@ -1,4 +1,4 @@
-# NSO GameCube Controller for Android
+# NSO GameCube Controller pairing app for Android
 
 ![The app with Player 1 connected](screen.png)
 
