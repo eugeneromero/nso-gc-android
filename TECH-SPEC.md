@@ -177,7 +177,6 @@ Versions follow semver: `versionName` in `app/build.gradle.kts`. `versionCode` i
 
 Release APKs are signed with one release key, `release.jks` (PKCS12, alias `release`). Android only installs
 an update signed with the same key as the installed app: **if the key is lost, users must uninstall to update.**
-The key and its password are never committed (see `.gitignore`); keep a backup of both somewhere safe.
 
 - **Locally:** `keystore.properties` in the project root holds `storeFile=release.jks` and `password=…`.
   `./gradlew assembleRelease` then writes a signed `app/build/outputs/apk/release/app-release.apk`.
