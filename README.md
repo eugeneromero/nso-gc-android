@@ -1,5 +1,7 @@
 # NSO GameCube Controller pairing app for Android
 
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22dev.poc.nsogc%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Feugeneromero%2Fnso-gc-android%22%2C%22author%22%3A%22eugeneromero%22%2C%22name%22%3A%22NSO%20GameCube%20Controller%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22github-creds%5C%22%3A%5C%22%5C%22%2C%5C%22GHReqPrefix%5C%22%3A%5C%22%5C%22%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22NSO%20GameCube%20Controller%5C%22%2C%5C%22about%5C%22%3A%5C%22Use%20the%20NSO%20GameCube%20Controller%20for%20Switch%202%20as%20a%20gamepad%20on%20the%20AYN%20Thor%5C%22%7D%22%2C%22categories%22%3A%5B%22Utilities%22%5D%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Afalse%7D"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54"></a>
+
 ![The app with Player 1 connected](screen.png)
 
 Use the **Nintendo Switch Online GameCube Controller for Nintendo Switch 2** as a regular gamepad on the
@@ -18,6 +20,9 @@ Tested working on an AYN Thor running Android 13, firmware `Thor_V1.0.0.377_2026
 ## Install
 
 1. Download `nso-gc-android-<version>.apk` from the [Releases](../../releases) page, copy it to your Thor and open it. If Android asks, allow installing apps from that source.
+
+   **Or, with [Obtainium](https://obtainium.imranr.dev):** open this page on your Thor and tap **Get it on
+   Obtainium** at the top. Obtainium adds the app, installs it and keeps it up to date.
 2. Open **NSO GameCube Controller** and allow **Nearby devices** (for Bluetooth) and **notifications**.
 3. **Optional:** Lock the app in Recents: open Recents and swipe the app up on the app's card to lock it. This prevents swiping it away by mistake, which closes the app and disconnects your controllers. Another up swipe unlocks the app. (The locking mechanism is AYN Thor built-in functionality and could change at any time).
 
